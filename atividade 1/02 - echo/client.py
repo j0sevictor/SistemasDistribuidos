@@ -1,6 +1,6 @@
 import socket
 
-HOST = '127.0.0.1'
+HOST = '10.0.211.87'
 PORT = 65432
 
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
@@ -11,6 +11,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         message = input('Digite uma mensagem para o servidor: ')
         
         if message.lower() == 'sair': break
+        if not message: message = ' '
         
         s.sendall(message.encode())
         data = s.recv(1024)
